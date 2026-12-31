@@ -161,39 +161,47 @@ def _inject_brand_theme_css(theme_mode: str = "Dark") -> None:
 
     if is_dark:
         bg_app = (
-            "radial-gradient(circle at 10% 6%, rgba(255, 91, 85, 0.08) 0%, transparent 34%), "
-            "radial-gradient(circle at 88% 10%, rgba(99, 184, 255, 0.10) 0%, transparent 36%), "
-            "radial-gradient(circle at 50% 92%, rgba(167, 139, 250, 0.07) 0%, transparent 40%), "
-            "#0B1220"
+            "radial-gradient(ellipse 65% 45% at 12% 4%, rgba(255, 91, 85, 0.11) 0%, transparent 60%), "
+            "radial-gradient(ellipse 60% 50% at 88% 8%, rgba(99, 184, 255, 0.13) 0%, transparent 62%), "
+            "radial-gradient(ellipse 55% 45% at 52% 96%, rgba(167, 139, 250, 0.09) 0%, transparent 65%), "
+            "radial-gradient(rgba(245, 243, 239, 0.04) 1px, transparent 1px), "
+            "linear-gradient(165deg, #0D1526 0%, #0B1220 48%, #070C17 100%)"
         )
-        sidebar_bg = "linear-gradient(180deg, #101827 0%, #0B1220 100%)"
-        card_bg = "linear-gradient(160deg, rgba(20, 29, 47, 0.92), rgba(13, 20, 35, 0.96))"
+        bg_size = "100% 100%, 100% 100%, 100% 100%, 28px 28px, 100% 100%"
+        sidebar_bg = (
+            "radial-gradient(circle at 20% 0%, rgba(255, 91, 85, 0.08) 0%, transparent 42%), "
+            "linear-gradient(180deg, #101827 0%, #0B1220 65%, #080E1A 100%)"
+        )
+        card_bg = "linear-gradient(160deg, rgba(20, 30, 49, 0.90), rgba(12, 19, 34, 0.95))"
         card_solid = "#131D31"
-        hero_bg = "linear-gradient(135deg, #101827 0%, #152136 55%, #0B1220 100%)"
-        tab_bar_bg = "#101827"
+        hero_bg = "linear-gradient(135deg, #121C2E 0%, #17253D 52%, #0B1220 100%)"
+        tab_bar_bg = "rgba(16, 24, 39, 0.92)"
         text_primary = "#F5F3EF"
         text_muted = "#8491A5"
         border_col = "#263449"
-        btn_bg = "linear-gradient(160deg, #172338, #101827)"
+        btn_bg = "linear-gradient(160deg, #18253B, #101827)"
         input_bg = "#0B1220"
-        shadow_card = "0 12px 28px rgba(4, 8, 18, 0.50), inset 0 1px 0 rgba(245, 243, 239, 0.06)"
+        shadow_card = "0 14px 32px rgba(4, 8, 18, 0.52), inset 0 1px 0 rgba(245, 243, 239, 0.07)"
     else:
         bg_app = (
-            "radial-gradient(circle at 10% 6%, rgba(255, 91, 85, 0.06) 0%, transparent 34%), "
-            "radial-gradient(circle at 88% 10%, rgba(99, 184, 255, 0.09) 0%, transparent 36%), "
-            "#F5F3EF"
+            "radial-gradient(ellipse 60% 42% at 10% 4%, rgba(255, 91, 85, 0.06) 0%, transparent 60%), "
+            "radial-gradient(ellipse 60% 48% at 90% 8%, rgba(99, 184, 255, 0.10) 0%, transparent 62%), "
+            "radial-gradient(ellipse 50% 40% at 50% 96%, rgba(167, 139, 250, 0.06) 0%, transparent 65%), "
+            "radial-gradient(rgba(16, 24, 39, 0.045) 1px, transparent 1px), "
+            "linear-gradient(165deg, #F8F6F2 0%, #F5F3EF 52%, #ECE8DF 100%)"
         )
-        sidebar_bg = "linear-gradient(180deg, #FFFFFF 0%, #EFECE5 100%)"
-        card_bg = "linear-gradient(160deg, #FFFFFF, #FAF8F5)"
+        bg_size = "100% 100%, 100% 100%, 100% 100%, 28px 28px, 100% 100%"
+        sidebar_bg = "linear-gradient(180deg, #FFFFFF 0%, #F5F3EF 60%, #EAE5DB 100%)"
+        card_bg = "linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(250, 248, 245, 0.98))"
         card_solid = "#FFFFFF"
         hero_bg = "linear-gradient(135deg, #101827 0%, #18253B 60%, #0B1220 100%)"
-        tab_bar_bg = "#FFFFFF"
+        tab_bar_bg = "rgba(255, 255, 255, 0.94)"
         text_primary = "#101827"
         text_muted = "#5B677B"
         border_col = "#DCD6CA"
         btn_bg = "linear-gradient(160deg, #FFFFFF, #F5F3EF)"
         input_bg = "#FFFFFF"
-        shadow_card = "0 10px 26px rgba(16, 24, 39, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9)"
+        shadow_card = "0 10px 28px rgba(16, 24, 39, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95)"
 
     st.markdown(f"""
     <style>
@@ -219,8 +227,19 @@ def _inject_brand_theme_css(theme_mode: str = "Dark") -> None:
         }}
 
         .stApp {{
-            background: {bg_app};
+            background-image: {bg_app};
+            background-size: {bg_size};
+            background-attachment: fixed;
             color: {text_primary};
+        }}
+
+        header[data-testid="stHeader"] {{
+            background: transparent !important;
+            backdrop-filter: blur(8px);
+        }}
+
+        [data-testid="stAppViewContainer"] > .main {{
+            background: transparent !important;
         }}
 
         code, pre, .stCodeBlock {{
