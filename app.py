@@ -137,7 +137,7 @@ from data_cleaner_eda import (
 # Page Configuration & Global Theme State
 # ---------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Enterprise RAG Based AI Analyst & BI Suite",
+    page_title="Enterprise RAG Based Text-to-SQL Analyst & BI Suite",
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -955,7 +955,7 @@ st.markdown("""
 <div class="hero-container">
     <div>
         <div class="hero-eyebrow">⚡ ENTERPRISE AI INTELLIGENCE PLATFORM</div>
-        <div class="hero-title">Enterprise RAG Based AI Analyst &amp; BI Suite</div>
+        <div class="hero-title">Enterprise RAG Based Text-to-SQL Analyst &amp; BI Suite</div>
         <div class="hero-subtitle">
             Intelligent Business Analytics. Verified AI Insights. Data-Driven Decisions.
         </div>

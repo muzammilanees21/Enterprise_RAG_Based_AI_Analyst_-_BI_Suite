@@ -1,4 +1,4 @@
-# ⚡ Enterprise RAG Based AI Data Analyst & BI Suite
+# ⚡ Enterprise RAG Based Text-to-SQL Analyst & BI Suite
 
 > **Intelligent Business Analytics. Verified AI Insights. Data-Driven Decisions.**
 
