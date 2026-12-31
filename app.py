@@ -689,6 +689,117 @@ with st.sidebar:
         if st.button("🚪 Sign Out", key="sidebar_logout_btn", use_container_width=True):
             auth_logout()
 
+    # Connect Any Database / Upload Hub (Top of Navigation Bar)
+    st.markdown('<div class="sidebar-nav-section-label">Data Connection</div>', unsafe_allow_html=True)
+    with st.expander("🔌 Connect Any Company Database", expanded=False):
+        conn_choice = st.radio(
+            "Select Connection Source",
+            options=[
+                "📦 Default E-Commerce DB (SQLite)",
+                "📁 Upload CSV / Excel Files",
+                "🐘 PostgreSQL Remote Database",
+                "🐬 MySQL Remote Database",
+                "🗃️ Custom SQLite Path",
+            ],
+            index=0,
+        )
+
+        if conn_choice == "📦 Default E-Commerce DB (SQLite)":
+            if st.button("Reset to Default Database", use_container_width=True):
+                set_active_db_manager(DatabaseManager())
+                _clear_stale_analysis_caches()
+                st.success("Connected to Default E-Commerce SQLite Database.")
+                st.rerun()
+
+        elif conn_choice == "📁 Upload CSV / Excel Files":
+            st.caption("Upload company CSV or Excel files (supports large datasets up to **2 GB**). Files are persisted locally so browser refresh keeps your data.")
+            uploaded_files = st.file_uploader("Upload Data Files (CSV / Excel up to 2GB)", type=["csv", "xlsx", "xls"], accept_multiple_files=True)
+            if uploaded_files and st.button("Load & Stream Data into Engine", use_container_width=True):
+                new_mgr = DatabaseManager()
+                with st.spinner("Streaming large dataset into high-performance SQLite engine..."):
+                    ok, msg = new_mgr.load_uploaded_files(uploaded_files)
+                if ok:
+                    set_active_db_manager(new_mgr)
+                    _clear_stale_analysis_caches()
+                    st.success(f"{msg}\n\n💡 **Tip:** Go to the **'🧹 Data Health & EDA'** section right below to inspect and auto-clean your data!")
+                    st.rerun()
+                else:
+                    st.error(msg)
+
+        elif conn_choice == "🐘 PostgreSQL Remote Database":
+            st.caption("Connect to any external company PostgreSQL instance (Read-Only).")
+            pg_host = st.text_input("Host", value="localhost")
+            pg_port = st.number_input("Port", value=5432)
+            pg_db = st.text_input("Database Name", value="ecommerce")
+            pg_user = st.text_input("User", value="postgres")
+            pg_pass = st.text_input("Password", type="password")
+            pg_ssl = st.selectbox("SSL Mode", options=["prefer", "require", "disable"], index=0)
+
+            if st.button("Test & Connect to PostgreSQL", use_container_width=True):
+                cfg = DatabaseConnectionConfig(
+                    db_type="postgres",
+                    host=pg_host,
+                    port=int(pg_port),
+                    database=pg_db,
+                    username=pg_user,
+                    password=pg_pass,
+                    ssl_mode=pg_ssl,
+                    custom_name=f"PostgreSQL ({pg_db})",
+                )
+                test_mgr = DatabaseManager(cfg)
+                ok, msg = test_mgr.test_connection()
+                if ok:
+                    set_active_db_manager(test_mgr)
+                    _clear_stale_analysis_caches()
+                    st.success("Successfully connected to PostgreSQL in Read-Only mode!")
+                    st.rerun()
+                else:
+                    st.error(msg)
+
+        elif conn_choice == "🐬 MySQL Remote Database":
+            st.caption("Connect to any external company MySQL instance (Read-Only).")
+            my_host = st.text_input("Host", value="localhost", key="my_host")
+            my_port = st.number_input("Port", value=3306, key="my_port")
+            my_db = st.text_input("Database Name", value="ecommerce", key="my_db")
+            my_user = st.text_input("User", value="root", key="my_user")
+            my_pass = st.text_input("Password", type="password", key="my_pass")
+
+            if st.button("Test & Connect to MySQL", use_container_width=True):
+                cfg = DatabaseConnectionConfig(
+                    db_type="mysql",
+                    host=my_host,
+                    port=int(my_port),
+                    database=my_db,
+                    username=my_user,
+                    password=my_pass,
+                    custom_name=f"MySQL ({my_db})",
+                )
+                test_mgr = DatabaseManager(cfg)
+                ok, msg = test_mgr.test_connection()
+                if ok:
+                    set_active_db_manager(test_mgr)
+                    _clear_stale_analysis_caches()
+                    st.success("Successfully connected to MySQL in Read-Only mode!")
+                    st.rerun()
+                else:
+                    st.error(msg)
+
+        elif conn_choice == "🗃️ Custom SQLite Path":
+            custom_path = st.text_input("Local SQLite File Path", value=str(DATABASE_PATH))
+            if st.button("Connect Custom SQLite", use_container_width=True):
+                if Path(custom_path).exists():
+                    cfg = DatabaseConnectionConfig(
+                        db_type="sqlite",
+                        sqlite_path=custom_path,
+                        custom_name=f"SQLite ({Path(custom_path).stem})",
+                    )
+                    set_active_db_manager(DatabaseManager(cfg))
+                    _clear_stale_analysis_caches()
+                    st.success("Connected to custom SQLite file.")
+                    st.rerun()
+                else:
+                    st.error(f"Path does not exist: {custom_path}")
+
     # SaaS Workspace Navigation Bar
     NAV_GROUPS = [
         ("Core AI & BI", [
@@ -769,116 +880,6 @@ with st.sidebar:
     if selected_curr != mgr.config.currency_override:
         mgr.set_currency_override(selected_curr)
         st.rerun()
-
-    # Connect Any Database / Upload Expanders
-    with st.expander("🔌 Connect Any Company Database", expanded=False):
-        conn_choice = st.radio(
-            "Select Connection Source",
-            options=[
-                "📦 Default E-Commerce DB (SQLite)",
-                "📁 Upload CSV / Excel Files",
-                "🐘 PostgreSQL Remote Database",
-                "🐬 MySQL Remote Database",
-                "🗃️ Custom SQLite Path",
-            ],
-            index=0,
-        )
-
-        if conn_choice == "📦 Default E-Commerce DB (SQLite)":
-            if st.button("Reset to Default Database", use_container_width=True):
-                set_active_db_manager(DatabaseManager())
-                _clear_stale_analysis_caches()
-                st.success("Connected to Default E-Commerce SQLite Database.")
-                st.rerun()
-
-        elif conn_choice == "📁 Upload CSV / Excel Files":
-            st.caption("Upload company CSV or Excel files (supports large datasets up to **2 GB**). Files are persisted locally so browser refresh keeps your data.")
-            uploaded_files = st.file_uploader("Upload Data Files (CSV / Excel up to 2GB)", type=["csv", "xlsx", "xls"], accept_multiple_files=True)
-            if uploaded_files and st.button("Load & Stream Data into Engine", use_container_width=True):
-                new_mgr = DatabaseManager()
-                with st.spinner("Streaming large dataset into high-performance SQLite engine..."):
-                    ok, msg = new_mgr.load_uploaded_files(uploaded_files)
-                if ok:
-                    set_active_db_manager(new_mgr)
-                    _clear_stale_analysis_caches()
-                    st.success(f"{msg}\n\n💡 **Tip:** Go to the **'🧹 Data Health & Automated EDA'** tab to inspect and auto-clean your data!")
-                    st.rerun()
-                else:
-                    st.error(msg)
-
-        elif conn_choice == "🐘 PostgreSQL Remote Database":
-            st.caption("Connect to any external company PostgreSQL instance (Read-Only).")
-            pg_host = st.text_input("Host", value="localhost")
-            pg_port = st.number_input("Port", value=5432)
-            pg_db = st.text_input("Database Name", value="ecommerce")
-            pg_user = st.text_input("User", value="postgres")
-            pg_pass = st.text_input("Password", type="password")
-            pg_ssl = st.selectbox("SSL Mode", options=["prefer", "require", "disable"], index=0)
-
-            if st.button("Test & Connect to PostgreSQL", use_container_width=True):
-                cfg = DatabaseConnectionConfig(
-                    db_type="postgres",
-                    host=pg_host,
-                    port=int(pg_port),
-                    database=pg_db,
-                    username=pg_user,
-                    password=pg_pass,
-                    ssl_mode=pg_ssl,
-                    custom_name=f"PostgreSQL ({pg_db})",
-                )
-                test_mgr = DatabaseManager(cfg)
-                ok, msg = test_mgr.test_connection()
-                if ok:
-                    set_active_db_manager(test_mgr)
-                    _clear_stale_analysis_caches()
-                    st.success("Successfully connected to PostgreSQL in Read-Only mode!")
-                    st.rerun()
-                else:
-                    st.error(msg)
-
-        elif conn_choice == "🐬 MySQL Remote Database":
-            st.caption("Connect to any external company MySQL instance (Read-Only).")
-            my_host = st.text_input("Host", value="localhost", key="my_host")
-            my_port = st.number_input("Port", value=3306, key="my_port")
-            my_db = st.text_input("Database Name", value="ecommerce", key="my_db")
-            my_user = st.text_input("User", value="root", key="my_user")
-            my_pass = st.text_input("Password", type="password", key="my_pass")
-
-            if st.button("Test & Connect to MySQL", use_container_width=True):
-                cfg = DatabaseConnectionConfig(
-                    db_type="mysql",
-                    host=my_host,
-                    port=int(my_port),
-                    database=my_db,
-                    username=my_user,
-                    password=my_pass,
-                    custom_name=f"MySQL ({my_db})",
-                )
-                test_mgr = DatabaseManager(cfg)
-                ok, msg = test_mgr.test_connection()
-                if ok:
-                    set_active_db_manager(test_mgr)
-                    _clear_stale_analysis_caches()
-                    st.success("Successfully connected to MySQL in Read-Only mode!")
-                    st.rerun()
-                else:
-                    st.error(msg)
-
-        elif conn_choice == "🗃️ Custom SQLite Path":
-            custom_path = st.text_input("Local SQLite File Path", value=str(DATABASE_PATH))
-            if st.button("Connect Custom SQLite", use_container_width=True):
-                if Path(custom_path).exists():
-                    cfg = DatabaseConnectionConfig(
-                        db_type="sqlite",
-                        sqlite_path=custom_path,
-                        custom_name=f"SQLite ({Path(custom_path).stem})",
-                    )
-                    set_active_db_manager(DatabaseManager(cfg))
-                    _clear_stale_analysis_caches()
-                    st.success("Connected to custom SQLite file.")
-                    st.rerun()
-                else:
-                    st.error(f"Path does not exist: {custom_path}")
 
     # Database Summary Stats Mini-Grid
     db_stats = get_database_stats()
