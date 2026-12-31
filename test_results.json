@@ -1,0 +1,369 @@
+{
+  "timestamp": "2026-11-26T13:48:06.905655",
+  "mode": "reference",
+  "passed": 40,
+  "total": 40,
+  "accuracy_pct": 100.0,
+  "results": [
+    {
+      "test_id": 1,
+      "question": "What is the total revenue from all delivered orders?",
+      "category": "aggregation",
+      "passed": true,
+      "error": "",
+      "row_count": 1,
+      "duration_ms": 22.5
+    },
+    {
+      "test_id": 2,
+      "question": "How many orders have been placed in total?",
+      "category": "aggregation",
+      "passed": true,
+      "error": "",
+      "row_count": 1,
+      "duration_ms": 1.9
+    },
+    {
+      "test_id": 3,
+      "question": "What is the average product price across all active products?",
+      "category": "aggregation",
+      "passed": true,
+      "error": "",
+      "row_count": 1,
+      "duration_ms": 4.0
+    },
+    {
+      "test_id": 4,
+      "question": "What is the total discount amount given across all orders?",
+      "category": "aggregation",
+      "passed": true,
+      "error": "",
+      "row_count": 1,
+      "duration_ms": 3.6
+    },
+    {
+      "test_id": 5,
+      "question": "How many customers are in each segment?",
+      "category": "aggregation",
+      "passed": true,
+      "error": "",
+      "row_count": 3,
+      "duration_ms": 2.3
+    },
+    {
+      "test_id": 6,
+      "question": "Which products are out of stock?",
+      "category": "filtering",
+      "passed": true,
+      "error": "",
+      "row_count": 0,
+      "duration_ms": 4.7
+    },
+    {
+      "test_id": 7,
+      "question": "How many orders were cancelled?",
+      "category": "filtering",
+      "passed": true,
+      "error": "",
+      "row_count": 1,
+      "duration_ms": 1.8
+    },
+    {
+      "test_id": 8,
+      "question": "List all VIP customers",
+      "category": "filtering",
+      "passed": true,
+      "error": "",
+      "row_count": 60,
+      "duration_ms": 4.2
+    },
+    {
+      "test_id": 9,
+      "question": "Which products cost more than $400?",
+      "category": "filtering",
+      "passed": true,
+      "error": "",
+      "row_count": 34,
+      "duration_ms": 3.3
+    },
+    {
+      "test_id": 10,
+      "question": "How many products are inactive?",
+      "category": "filtering",
+      "passed": true,
+      "error": "",
+      "row_count": 1,
+      "duration_ms": 1.6
+    },
+    {
+      "test_id": 11,
+      "question": "What are the top 5 products by revenue?",
+      "category": "join",
+      "passed": true,
+      "error": "",
+      "row_count": 5,
+      "duration_ms": 15.6
+    },
+    {
+      "test_id": 12,
+      "question": "What is the average order value by customer segment?",
+      "category": "join",
+      "passed": true,
+      "error": "",
+      "row_count": 3,
+      "duration_ms": 6.1
+    },
+    {
+      "test_id": 13,
+      "question": "Which brand has the most products?",
+      "category": "join",
+      "passed": true,
+      "error": "",
+      "row_count": 1,
+      "duration_ms": 1.6
+    },
+    {
+      "test_id": 14,
+      "question": "What is the average rating for each product category?",
+      "category": "join",
+      "passed": true,
+      "error": "",
+      "row_count": 35,
+      "duration_ms": 9.0
+    },
+    {
+      "test_id": 15,
+      "question": "Who are the top 10 customers by total spending?",
+      "category": "join",
+      "passed": true,
+      "error": "",
+      "row_count": 10,
+      "duration_ms": 7.3
+    },
+    {
+      "test_id": 16,
+      "question": "Show the monthly revenue trend for 2025",
+      "category": "time",
+      "passed": true,
+      "error": "",
+      "row_count": 12,
+      "duration_ms": 17.0
+    },
+    {
+      "test_id": 17,
+      "question": "How many new customers signed up each month in 2025?",
+      "category": "time",
+      "passed": true,
+      "error": "",
+      "row_count": 12,
+      "duration_ms": 4.4
+    },
+    {
+      "test_id": 18,
+      "question": "What is the average delivery time in days for delivered orders?",
+      "category": "time",
+      "passed": true,
+      "error": "",
+      "row_count": 1,
+      "duration_ms": 4.8
+    },
+    {
+      "test_id": 19,
+      "question": "What were total sales in Q1 2025?",
+      "category": "time",
+      "passed": true,
+      "error": "",
+      "row_count": 1,
+      "duration_ms": 2.3
+    },
+    {
+      "test_id": 20,
+      "question": "How many orders were placed each day of the week?",
+      "category": "time",
+      "passed": true,
+      "error": "",
+      "row_count": 7,
+      "duration_ms": 6.3
+    },
+    {
+      "test_id": 21,
+      "question": "What are the top 3 payment methods by number of orders?",
+      "category": "ranking",
+      "passed": true,
+      "error": "",
+      "row_count": 3,
+      "duration_ms": 5.3
+    },
+    {
+      "test_id": 22,
+      "question": "Which 5 cities have the most customers?",
+      "category": "ranking",
+      "passed": true,
+      "error": "",
+      "row_count": 5,
+      "duration_ms": 3.0
+    },
+    {
+      "test_id": 23,
+      "question": "What are the top 5 most reviewed products?",
+      "category": "ranking",
+      "passed": true,
+      "error": "",
+      "row_count": 5,
+      "duration_ms": 3.8
+    },
+    {
+      "test_id": 24,
+      "question": "Which categories generate the most revenue?",
+      "category": "ranking",
+      "passed": true,
+      "error": "",
+      "row_count": 35,
+      "duration_ms": 16.3
+    },
+    {
+      "test_id": 25,
+      "question": "Rank customer segments by total number of orders",
+      "category": "ranking",
+      "passed": true,
+      "error": "",
+      "row_count": 3,
+      "duration_ms": 3.3
+    },
+    {
+      "test_id": 26,
+      "question": "What is the profit margin for each brand?",
+      "category": "complex",
+      "passed": true,
+      "error": "",
+      "row_count": 20,
+      "duration_ms": 16.3
+    },
+    {
+      "test_id": 27,
+      "question": "Which categories have the highest return rate?",
+      "category": "complex",
+      "passed": true,
+      "error": "",
+      "row_count": 35,
+      "duration_ms": 15.4
+    },
+    {
+      "test_id": 28,
+      "question": "What percentage of orders used each payment method?",
+      "category": "complex",
+      "passed": true,
+      "error": "",
+      "row_count": 5,
+      "duration_ms": 6.7
+    },
+    {
+      "test_id": 29,
+      "question": "What is the repeat purchase rate \u2014 how many customers ordered more than once?",
+      "category": "complex",
+      "passed": true,
+      "error": "",
+      "row_count": 1,
+      "duration_ms": 5.5
+    },
+    {
+      "test_id": 30,
+      "question": "Which products have never been ordered?",
+      "category": "complex",
+      "passed": true,
+      "error": "",
+      "row_count": 0,
+      "duration_ms": 3.4
+    },
+    {
+      "test_id": 31,
+      "question": "What is the customer lifetime value by segment?",
+      "category": "business",
+      "passed": true,
+      "error": "",
+      "row_count": 3,
+      "duration_ms": 7.9
+    },
+    {
+      "test_id": 32,
+      "question": "What is the average number of items per order?",
+      "category": "business",
+      "passed": true,
+      "error": "",
+      "row_count": 1,
+      "duration_ms": 7.9
+    },
+    {
+      "test_id": 33,
+      "question": "What are the top 5 products with the worst ratings?",
+      "category": "business",
+      "passed": true,
+      "error": "",
+      "row_count": 5,
+      "duration_ms": 4.5
+    },
+    {
+      "test_id": 34,
+      "question": "Compare revenue between credit card and PayPal orders",
+      "category": "business",
+      "passed": true,
+      "error": "",
+      "row_count": 2,
+      "duration_ms": 7.2
+    },
+    {
+      "test_id": 35,
+      "question": "What is the order cancellation rate?",
+      "category": "business",
+      "passed": true,
+      "error": "",
+      "row_count": 1,
+      "duration_ms": 2.5
+    },
+    {
+      "test_id": 36,
+      "question": "Show the order status distribution",
+      "category": "edge",
+      "passed": true,
+      "error": "",
+      "row_count": 6,
+      "duration_ms": 2.7
+    },
+    {
+      "test_id": 37,
+      "question": "Which customers have placed orders but never left a review?",
+      "category": "edge",
+      "passed": true,
+      "error": "",
+      "row_count": 1,
+      "duration_ms": 6.1
+    },
+    {
+      "test_id": 38,
+      "question": "What is the total revenue by year?",
+      "category": "edge",
+      "passed": true,
+      "error": "",
+      "row_count": 3,
+      "duration_ms": 8.8
+    },
+    {
+      "test_id": 39,
+      "question": "How many 5-star reviews does each brand have?",
+      "category": "edge",
+      "passed": true,
+      "error": "",
+      "row_count": 20,
+      "duration_ms": 3.3
+    },
+    {
+      "test_id": 40,
+      "question": "What are the top subcategories by number of products?",
+      "category": "edge",
+      "passed": true,
+      "error": "",
+      "row_count": 10,
+      "duration_ms": 2.2
+    }
+  ]
+}

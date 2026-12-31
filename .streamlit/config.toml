@@ -1,0 +1,16 @@
+[server]
+# Maximum upload size in MB (note: Streamlit Cloud free tier has lower RAM limits)
+maxUploadSize = 2048
+enableCORS = false
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#FF5B55"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#101827"
+textColor = "#F5F3EF"
+font = "sans serif"

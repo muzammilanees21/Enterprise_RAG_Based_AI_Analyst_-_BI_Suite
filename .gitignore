@@ -1,0 +1,19 @@
+# Secrets & Environment
+.env
+.streamlit/secrets.toml
+
+# Python cache & artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Runtime / user-uploaded state (keep data/ecommerce.db for default demo)
+data/uploads/
+data/active_connection.json
+data/alerts_state.json
+data/app_audit.db
+data/*.db-journal
+data/*.db-shm
+data/*.db-wal
