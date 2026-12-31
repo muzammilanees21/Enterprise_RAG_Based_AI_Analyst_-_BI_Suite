@@ -692,6 +692,7 @@ with st.sidebar:
     # SaaS Workspace Navigation Bar
     NAV_GROUPS = [
         ("Core AI & BI", [
+            "🧹 Data Health & EDA",
             "💬 Analyst Chat",
             "💻 SQL Architect",
             "📊 Dashboards",
@@ -705,7 +706,6 @@ with st.sidebar:
         ("Data & Governance", [
             "📖 Business Glossary",
             "🔖 Audit Log & Bookmarks",
-            "🧹 Data Health & EDA",
             "🗄️ Schema Explorer",
             "🛡️ Guardrails",
             "🎯 Benchmark",

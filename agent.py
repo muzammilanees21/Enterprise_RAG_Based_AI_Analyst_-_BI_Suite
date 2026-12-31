@@ -336,10 +336,21 @@ def get_table_details(table_name: str) -> tuple[pd.DataFrame, pd.DataFrame]:
 # ---------------------------------------------------------------------------
 
 def _get_api_key(override_key: Optional[str] = None) -> str:
-    """Resolve API key from parameter, environment, or config."""
+    """Resolve API key from parameter, environment, Streamlit Secrets, or config."""
     if override_key and override_key.strip():
         return override_key.strip()
-    return os.getenv("GOOGLE_API_KEY", GOOGLE_API_KEY).strip()
+    env_key = os.getenv("GOOGLE_API_KEY", "").strip()
+    if env_key:
+        return env_key
+    try:
+        import streamlit as st
+        if "GOOGLE_API_KEY" in st.secrets:
+            sec_key = str(st.secrets["GOOGLE_API_KEY"]).strip()
+            if sec_key:
+                return sec_key
+    except Exception:
+        pass
+    return (GOOGLE_API_KEY or "").strip()
 
 
 def _get_client(override_key: Optional[str] = None) -> genai.Client:
@@ -347,8 +358,8 @@ def _get_client(override_key: Optional[str] = None) -> genai.Client:
     api_key = _get_api_key(override_key)
     if not api_key:
         raise ValueError(
-            "Google API Key is not set. Please enter your API key in the sidebar "
-            "or set the GOOGLE_API_KEY environment variable."
+            "Google API Key is not set. Add GOOGLE_API_KEY in Streamlit Community Cloud "
+            "Settings -> Secrets (or in your local .env file)."
         )
     return genai.Client(api_key=api_key)
 
